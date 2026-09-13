@@ -8,6 +8,10 @@ By default, an "old post" is one that is 30 days or older, but this setting can 
 
 ## Change History
 
+### v1.1.1
+
+* Fixed report reason when a comment is made on an older post without a link
+
 ### v1.1
 
 * No longer reports comments that have been removed by AutoModerator

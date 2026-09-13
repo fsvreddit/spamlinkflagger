@@ -51,7 +51,8 @@ export async function handleCommentCreate (event: CommentCreate, context: Trigge
         return;
     }
 
-    if (!settings[AppSetting.FlagAnyCommentsOnOldPosts] && !commentContainsALink(event.comment.body)) {
+    const containsLink = commentContainsALink(event.comment.body);
+    if (!settings[AppSetting.FlagAnyCommentsOnOldPosts] && !containsLink) {
         return;
     }
 
@@ -66,12 +67,16 @@ export async function handleCommentCreate (event: CommentCreate, context: Trigge
         return;
     }
 
+    const reason = containsLink
+        ? `Comment with a link on a post over ${oldPostTimeframe} ${pluralize("day", oldPostTimeframe)} old`
+        : `Comment on a post over ${oldPostTimeframe} ${pluralize("day", oldPostTimeframe)} old`;
+
     // Schedule a job on a short delay to report the comment. This is to allow any associated AutoMod actions to process.
     await context.scheduler.runJob<ReportCommentJobData>({
         name: SchedulerJob.ReportComment,
         data: {
             commentId: event.comment.id,
-            reportText: `Comment with a link on a post over ${oldPostTimeframe} ${pluralize("day", oldPostTimeframe)} old`,
+            reportText: reason,
             jobGuid: crypto.randomUUID(),
         },
         runAt: addSeconds(new Date(), 10),

@@ -9,8 +9,8 @@
     "test:unit": "vitest --run"
   },
   "dependencies": {
-    "@devvit/protos": "0.14.2",
-    "@devvit/public-api": "0.14.2",
+    "@devvit/protos": "0.14.3",
+    "@devvit/public-api": "0.14.3",
     "@fsvreddit/fsv-devvit-helpers": "^0.1.13",
     "date-fns": "^4.4.0",
     "devvit-helpers": "^0.11.0",
@@ -21,6 +21,6 @@
     "@types/pluralize": "^0.0.33",
     "eslint": "^10.3.0",
     "typescript": "5.8.3",
-    "vitest": "^4.1.5"
+    "vitest": "^5.0.0"
   }
 }
