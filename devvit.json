@@ -1,13 +1,62 @@
 {
     "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
     "name": "spamlinkflagger",
-    "blocks": {
-        "entry": "src/main.ts",
-        "triggers": [
-            "onAutomoderatorFilterComment",
-            "onCommentCreate",
-            "onCommentUpdate",
-            "onModAction"
-        ]
+    "permissions": {
+        "reddit": true
+    },
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite build --watch"
+    },
+    "server": {
+        "dir": "dist/server",
+        "entry": "index.cjs"
+    },
+    "settings": {
+        "subreddit": {
+            "flagCommentsOnOldPosts": {
+                "type": "boolean",
+                "label": "Report comments that contain a link if they are made on old posts",
+                "defaultValue": true
+            },
+            "flagAnyCommentsOnOldPosts": {
+                "type": "boolean",
+                "label": "Report any comments if they are made on old posts, even without a link",
+                "defaultValue": false
+            },
+            "flagCommentsOnOldPostsTimeframe": {
+                "type": "number",
+                "label": "Number of days before a post is considered 'old'",
+                "defaultValue": 30,
+                "validationEndpoint": "/internal/validators/number-gt-zero"
+            },
+            "flagCommentEdits": {
+                "type": "boolean",
+                "label": "Report comments that have been edited to include a link",
+                "defaultValue": true
+            },
+            "ignoreEditsWithinTimeframe": {
+                "type": "number",
+                "label": "Ignore edits made within this many minutes of the comment being created",
+                "defaultValue": 5,
+                "validationEndpoint": "/internal/validators/number-gt-one"
+            },
+            "permittedDomains": {
+                "type": "string",
+                "label": "Comma-separated list of permitted domains",
+                "helpText": "Domains on this list will not be flagged. Do not include leading 'www.'"
+            }
+        }
+    },
+    "triggers": {
+        "onAutomoderatorFilterComment": "/internal/triggers/automoderator-filter-comment",
+        "onCommentCreate": "/internal/triggers/comment-create",
+        "onCommentUpdate": "/internal/triggers/comment-update",
+        "onModAction": "/internal/triggers/mod-action"
+    },
+    "scheduler": {
+        "tasks": {
+            "reportComment": "/internal/tasks/handle-report-comment"
+        }
     }
 }

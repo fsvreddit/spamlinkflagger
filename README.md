@@ -8,6 +8,10 @@ By default, an "old post" is one that is 30 days or older, but this setting can 
 
 ## Change History
 
+### v1.2.1
+
+* Add ability to configure domains to ignore (e.g. to avoid redact.dev edits from flooding the modqueue)
+
 ### v1.1.1
 
 * Fixed report reason when a comment is made on an older post without a link
