@@ -7,12 +7,6 @@ export const handleValidateNumberGreaterThanZero = async (c: Context) => {
     return c.json<SettingsValidationResponse>(validateNumberGreaterThan(validationRequest.value, 0), 200);
 };
 
-export const handleValidateNumberGreaterThanOne = async (c: Context) => {
-    const validationRequest = await c.req.json<SettingsValidationRequest<number>>();
-
-    return c.json<SettingsValidationResponse>(validateNumberGreaterThan(validationRequest.value, 1), 200);
-};
-
 function validateNumberGreaterThan (input: number | undefined, minimum: number): SettingsValidationResponse {
     if (input === undefined) {
         return {

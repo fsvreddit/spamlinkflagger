@@ -6,7 +6,13 @@ This Dev Platform app flags comments via reports when:
 
 By default, an "old post" is one that is 30 days or older, but this setting can be configured as you wish. You can also configure a "grace period" (default 5 minutes) where a user editing a comment to include a link will not result in it being flagged.
 
+This app is open source. [You can find the source code on GitHub here](https://github.com/fsvreddit/spamlinkflagger).
+
 ## Change History
+
+### v1.2.2
+
+* Fixed an issue that prevented the value of "Ignore edits made within this many minutes of the comment being created" from being set to 1
 
 ### v1.2.1
 

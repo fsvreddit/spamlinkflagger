@@ -39,7 +39,7 @@
                 "type": "number",
                 "label": "Ignore edits made within this many minutes of the comment being created",
                 "defaultValue": 5,
-                "validationEndpoint": "/internal/validators/number-gt-one"
+                "validationEndpoint": "/internal/validators/number-gt-zero"
             },
             "permittedDomains": {
                 "type": "string",
