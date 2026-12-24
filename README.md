@@ -13,6 +13,7 @@ This app is open source. [You can find the source code on GitHub here](https://g
 ### v1.2.2
 
 * Fixed an issue that prevented the value of "Ignore edits made within this many minutes of the comment being created" from being set to 1
+* Add upgrade notifier feature
 
 ### v1.2.1
 
