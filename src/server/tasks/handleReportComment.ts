@@ -8,7 +8,7 @@ export type ReportCommentJobData = {
     jobGuid: string;
 };
 
-export const handleReportCommentJob = async (c: Context): Promise<Response> => {
+export const handleReportCommentJob = async (c: Context) => {
     const request = await c.req.json<TaskRequest<ReportCommentJobData>>();
 
     await reportComment(request);

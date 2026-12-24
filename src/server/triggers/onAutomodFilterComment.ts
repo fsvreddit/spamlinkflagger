@@ -2,7 +2,7 @@ import { OnAutomoderatorFilterCommentRequest, TriggerResponse } from "@devvit/we
 import { Context } from "hono";
 import { handleAutomodFilterComment } from "../core";
 
-export const onAutomodFilterComment = async (c: Context): Promise<Response> => {
+export const onAutomodFilterComment = async (c: Context) => {
     const event = await c.req.json<OnAutomoderatorFilterCommentRequest>();
 
     await handleAutomodFilterComment(event);

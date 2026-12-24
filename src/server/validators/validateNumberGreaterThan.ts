@@ -1,13 +1,13 @@
 import { SettingsValidationRequest, SettingsValidationResponse } from "@devvit/web/shared";
 import type { Context } from "hono";
 
-export const handleValidateNumberGreaterThanZero = async (c: Context): Promise<Response> => {
+export const handleValidateNumberGreaterThanZero = async (c: Context) => {
     const validationRequest = await c.req.json<SettingsValidationRequest<number>>();
 
     return c.json<SettingsValidationResponse>(validateNumberGreaterThan(validationRequest.value, 0), 200);
 };
 
-export const handleValidateNumberGreaterThanOne = async (c: Context): Promise<Response> => {
+export const handleValidateNumberGreaterThanOne = async (c: Context) => {
     const validationRequest = await c.req.json<SettingsValidationRequest<number>>();
 
     return c.json<SettingsValidationResponse>(validateNumberGreaterThan(validationRequest.value, 1), 200);
