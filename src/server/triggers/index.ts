@@ -1,8 +1,8 @@
 import { DevvitRouteDefinition, DevvitRouteType } from "devvit-routes-helper";
-import { onModAction } from "./onModAction";
-import { onCommentCreate } from "./onCommentCreate";
-import { onCommentUpdate } from "./onCommentUpdate";
-import { onAutomodFilterComment } from "./onAutomodFilterComment";
+import { onModAction } from "./onModAction.js";
+import { onCommentCreate } from "./onCommentCreate.js";
+import { onCommentUpdate } from "./onCommentUpdate.js";
+import { onAutomodFilterComment } from "./onAutomodFilterComment.js";
 
 export const triggerRoutes: DevvitRouteDefinition = [
     {
