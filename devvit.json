@@ -54,7 +54,7 @@
             "ignoredUsers": {
                 "type": "string",
                 "label": "Comma-separated list of ignored users",
-                "helpText": "Users on this list will not be flagged. Not case sensitive."
+                "helpText": "Users on this list will not be flagged. Not case sensitive. Omit the leading u/."
             },
             "upgradeNotifier": {
                 "type": "boolean",
