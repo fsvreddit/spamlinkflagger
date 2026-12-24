@@ -8,7 +8,7 @@
     "build": "vite build",
     "test": "vitest run --config vitest.config.ts",
     "lint": "eslint \"src/**/*.{ts,tsx}\"",
-    "type-check": "tsc --build"
+    "type-check": "tsc --build --noEmit"
   },
   "dependencies": {
     "@devvit/shared-types": "0.15.9",
