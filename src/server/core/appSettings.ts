@@ -3,6 +3,7 @@ export enum AppSetting {
     FlagAnyCommentsOnOldPosts = "flagAnyCommentsOnOldPosts",
     FlagCommentsOnOldPostsTimeframe = "flagCommentsOnOldPostsTimeframe",
     FlagCommentEdits = "flagCommentEdits",
+    LockCommentsWhenFlagging = "lockCommentsWhenFlagging",
     IgnoreEditsWithinTimeframe = "ignoreEditsWithinTimeframe",
     PermittedDomains = "permittedDomains",
     UpgradeNotifier = "upgradeNotifier",

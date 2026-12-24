@@ -35,6 +35,11 @@
                 "label": "Report comments that have been edited to include a link",
                 "defaultValue": true
             },
+            "lockCommentsWhenFlagging": {
+                "type": "boolean",
+                "label": "Lock comments when they are flagged",
+                "defaultValue": false
+            },
             "ignoreEditsWithinTimeframe": {
                 "type": "number",
                 "label": "Ignore edits made within this many minutes of the comment being created",

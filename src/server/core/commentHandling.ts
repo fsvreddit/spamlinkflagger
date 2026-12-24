@@ -205,4 +205,10 @@ export async function reportComment (event: TaskRequest<ReportCommentJobData>) {
 
     await reddit.report(comment, { reason: event.data.reportText });
     console.log(`Reported comment ${comment.id} for containing a link on an old post`);
+
+    const shouldLock = await settings.get<boolean>(AppSetting.LockCommentsWhenFlagging);
+    if (shouldLock) {
+        await comment.lock();
+        console.log(`Locked comment ${comment.id} as per app settings`);
+    }
 }
