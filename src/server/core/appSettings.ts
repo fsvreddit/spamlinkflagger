@@ -5,4 +5,5 @@ export enum AppSetting {
     FlagCommentEdits = "flagCommentEdits",
     IgnoreEditsWithinTimeframe = "ignoreEditsWithinTimeframe",
     PermittedDomains = "permittedDomains",
+    UpgradeNotifier = "upgradeNotifier",
 }

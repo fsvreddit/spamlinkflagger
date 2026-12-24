@@ -45,6 +45,11 @@
                 "type": "string",
                 "label": "Comma-separated list of permitted domains",
                 "helpText": "Domains on this list will not be flagged. Do not include leading 'www.'"
+            },
+            "upgradeNotifier": {
+                "type": "boolean",
+                "label": "Get notified when an upgrade to this app is available",
+                "defaultValue": true
             }
         }
     },
@@ -56,7 +61,8 @@
     },
     "scheduler": {
         "tasks": {
-            "reportComment": "/internal/tasks/handle-report-comment"
+            "reportComment": "/internal/tasks/handle-report-comment",
+            "upgradeNotifier": "/internal/tasks/handle-upgrade-notifier"
         }
     }
 }
