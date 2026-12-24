@@ -78,6 +78,15 @@ export function hasBadLinks (comment: string, appSettings: SettingsValues) {
     return allDomains.some(domain => !permittedDomains.includes(domain));
 }
 
+function isUserIgnored (username: string, appSettings: SettingsValues) {
+    const ignoredUsers = (appSettings[AppSetting.IgnoredUsers] as string | undefined ?? "")
+        .split(",")
+        .map(user => user.trim().toLowerCase())
+        .filter(user => user.length > 0);
+
+    return ignoredUsers.includes(username.toLowerCase());
+}
+
 export async function handleCommentCreate (event: OnCommentCreateRequest) {
     if (!event.comment || !event.post) {
         console.error("Event is missing expected comment or post property");
@@ -98,6 +107,10 @@ export async function handleCommentCreate (event: OnCommentCreateRequest) {
 
     const containsABadLink = commentContainsALink(event.comment.body) && hasBadLinks(event.comment.body, appSettings);
     if (!appSettings[AppSetting.FlagAnyCommentsOnOldPosts] && !containsABadLink) {
+        return;
+    }
+
+    if (isUserIgnored(event.comment.author, appSettings)) {
         return;
     }
 
@@ -129,10 +142,10 @@ export async function handleCommentCreate (event: OnCommentCreateRequest) {
 }
 
 export async function handleCommentUpdate (event: OnCommentUpdateRequest) {
-    const { id, body } = event.comment ?? {};
+    const { id, body, author } = event.comment ?? {};
 
-    if (!id || body === undefined) {
-        console.error("Event is missing expected comment ID or body property");
+    if (!id || body === undefined || !author) {
+        console.error("Event is missing expected comment ID, body, or author property");
         return;
     }
 
@@ -152,6 +165,10 @@ export async function handleCommentUpdate (event: OnCommentUpdateRequest) {
 
     if (!hasBadLinks(body, appSettings)) {
         // Comment does not contain any bad links according to the current app settings.
+        return;
+    }
+
+    if (isUserIgnored(author, appSettings)) {
         return;
     }
 

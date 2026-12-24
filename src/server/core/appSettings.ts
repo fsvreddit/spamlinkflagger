@@ -6,5 +6,6 @@ export enum AppSetting {
     LockCommentsWhenFlagging = "lockCommentsWhenFlagging",
     IgnoreEditsWithinTimeframe = "ignoreEditsWithinTimeframe",
     PermittedDomains = "permittedDomains",
+    IgnoredUsers = "ignoredUsers",
     UpgradeNotifier = "upgradeNotifier",
 }
