@@ -67,7 +67,9 @@
         "onAutomoderatorFilterComment": "/internal/triggers/automoderator-filter-comment",
         "onCommentCreate": "/internal/triggers/comment-create",
         "onCommentUpdate": "/internal/triggers/comment-update",
-        "onModAction": "/internal/triggers/mod-action"
+        "onModAction": "/internal/triggers/mod-action",
+        "onAppInstall": "/internal/triggers/app-install",
+        "onAppUpgrade": "/internal/triggers/app-upgrade"
     },
     "scheduler": {
         "tasks": {

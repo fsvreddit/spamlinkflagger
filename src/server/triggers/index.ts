@@ -3,6 +3,8 @@ import { onModAction } from "./onModAction.js";
 import { onCommentCreate } from "./onCommentCreate.js";
 import { onCommentUpdate } from "./onCommentUpdate.js";
 import { onAutomodFilterComment } from "./onAutomodFilterComment.js";
+import { onAppInstall } from "./onAppInstall.js";
+import { onAppUpgrade } from "./onAppUpgrade.js";
 
 export const triggerRoutes: DevvitRouteDefinition = [
     {
@@ -28,5 +30,17 @@ export const triggerRoutes: DevvitRouteDefinition = [
         triggerType: "onAutomoderatorFilterComment",
         path: "/internal/triggers/automoderator-filter-comment",
         handler: onAutomodFilterComment,
+    },
+    {
+        type: DevvitRouteType.Trigger,
+        triggerType: "onAppInstall",
+        path: "/internal/triggers/app-install",
+        handler: onAppInstall,
+    },
+    {
+        type: DevvitRouteType.Trigger,
+        triggerType: "onAppUpgrade",
+        path: "/internal/triggers/app-upgrade",
+        handler: onAppUpgrade,
     },
 ];
