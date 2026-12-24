@@ -3,7 +3,7 @@ import { OnCommentCreateRequest, OnCommentUpdateRequest, T1 } from "@devvit/web/
 import { addSeconds, subDays, subMinutes } from "date-fns";
 import { AppSetting, SchedulerJob } from ".";
 import pluralize from "pluralize";
-import { hasTriggerBeenHandled } from "@fsvreddit/fsv-devvit-web-helpers";
+import { hasEventBeenHandled } from "@fsvreddit/fsv-devvit-web-helpers";
 import { getAutomodStatusForComment } from "./automodTracker.js";
 import { ReportCommentJobData } from "../tasks";
 
@@ -108,7 +108,7 @@ export async function handleCommentCreate (event: OnCommentCreateRequest) {
         return;
     }
 
-    if (await hasTriggerBeenHandled(`commentCreate:${event.comment.id}`)) {
+    if (await hasEventBeenHandled(`commentCreate:${event.comment.id}`)) {
         return;
     }
 
@@ -155,7 +155,7 @@ export async function handleCommentUpdate (event: OnCommentUpdateRequest) {
         return;
     }
 
-    if (await hasTriggerBeenHandled(`commentEdit:${id}`, { expiration: addSeconds(new Date(), 30) })) {
+    if (await hasEventBeenHandled(`commentEdit:${id}`, { expiration: addSeconds(new Date(), 30) })) {
         return;
     }
 
@@ -181,7 +181,7 @@ export async function handleCommentUpdate (event: OnCommentUpdateRequest) {
 }
 
 export async function reportComment (event: TaskRequest<ReportCommentJobData>) {
-    if (await hasTriggerBeenHandled(`reportComment:${event.data.jobGuid}`)) {
+    if (await hasEventBeenHandled(`reportComment:${event.data.jobGuid}`)) {
         console.warn(`Job ${event.data.jobGuid} has already been handled. Skipping reportComment.`);
         return;
     }
